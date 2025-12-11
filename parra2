@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clasificación de Pararrayos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+    <div class="max-w-3xl mx-auto mt-10 p-6 bg-white shadow-lg rounded-xl">
+
+        <!-- Título principal -->
+        <h1 class="text-3xl font-bold text-center text-blue-800 mb-2">
+            Clasificación Técnica de Pararrayos
+        </h1>
+
+        <!-- Autor -->
+        <h2 class="text-xl font-bold mb-6 text-center text-blue-700">
+            Autor: Ing. Johan Rodríguez
+        </h2>
+
+        <!-- Formulario -->
+        <label class="block mb-2 font-semibold">Ingresa la corriente de fuga medida (mA):</label>
+        <input 
+            id="corrienteInput"
+            type="number"
+            class="w-full p-3 border rounded-lg mb-4"
+            placeholder="Ejemplo: 280"
+        />
+
+        <button
+            onclick="clasificarPararrayos()"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-bold"
+        >
+            Clasificar Pararrayos
+        </button>
+
+        <!-- Resultado -->
+        <div 
+            id="resultado" 
+            class="mt-6 p-4 bg-gray-50 border rounded-lg text-lg font-semibold">
+        </div>
+
+        <!-- Docente e institución -->
+        <p id="infoExtra" class="text-md font-semibold mt-4 text-gray-700"></p>
+
+    </div>
+
+    <script>
+        function clasificarPararrayos() {
+            const corriente = parseFloat(document.getElementById("corrienteInput").value);
+            const resultadoDiv = document.getElementById("resultado");
+            const infoExtra = document.getElementById("infoExtra");
+
+            if (isNaN(corriente)) {
+                resultadoDiv.innerHTML = "❌ Por favor ingresa un valor numérico válido.";
+                infoExtra.innerHTML = "";
+                return;
+            }
+
+            let tipo = "";
+            if (corriente < 150) tipo = "Óxido de Zinc (ZnO)";
+            else if (corriente >= 150 && corriente < 300) tipo = "Óxido de Zinc HV";
+            else tipo = "Carburo de Silicio (SiC)";
+
+            resultadoDiv.innerHTML = `
+                Resultado: <span class="text-blue-700">${tipo}</span>
+            `;
+
+            // Información extra debajo del resultado
+            infoExtra.innerHTML = `
+                Docente: Daniela Villamizar <br>
+                Institución: Universidad de Pamplona
+            `;
+        }
+    </script>
+
+</body>
+</html>
